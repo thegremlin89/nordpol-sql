@@ -1,0 +1,7 @@
+{
+  "name": "nordpol-sql-bau",
+  "private": true,
+  "type": "module",
+  "description": "Baut Datenbank und verschlüsselte Rätseltexte für Nordpol-SQL",
+  "dependencies": { "sql.js": "1.13.0" }
+}

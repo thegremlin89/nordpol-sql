@@ -1,0 +1,6 @@
+# Enthält Daten, Texte und Lösungen im Klartext: nie ins öffentliche Repository!
+bau/geschichte.mjs
+loesungen*.md
+node_modules
+test/bilder/
+.DS_Store
