@@ -21,6 +21,7 @@ Die Datenbank ist SQLite. Alle Abfragen sind so gewählt, dass sie auch in Maria
 
 - Reine statische Seite: `index.html`, `css/`, `js/`, `daten/nordpol.sqlite`.
 - SQLite im Browser mit [sql.js](https://github.com/sql-js/sql.js) 1.13.0 (MIT-Lizenz, liegt in `vendor/sql.js/`). Zur Laufzeit wird nichts von fremden Servern geladen.
+- Schriften lokal in `schriften/`: Mountains of Christmas (Apache-2.0), Lora und JetBrains Mono (SIL Open Font License 1.1), jeweils mit Lizenztext. Girlande und Tannenzweig in `bilder/` sind selbst erzeugte SVG-Grafiken.
 - Kein Server, keine Anmeldung, keine Übertragung von Eingaben. Im Browser gespeichert wird nur der Spielstand (`localStorage`, Schlüssel `nordpol-sql-spielstand-v1`), damit ein Neuladen der Seite nicht alles löscht. „Neu beginnen“ löscht ihn.
 - Die Texte ab Rätsel 2 und das Ende stehen nur verschlüsselt (AES-GCM) in `js/level.js`. Den Schlüssel berechnet das Spiel aus dem richtigen Ergebnis des vorherigen Rätsels. Lösungen stehen deshalb in keiner Datei dieses Repositorys.
 - Wer hinter die Kulissen schaut, findet ein verstecktes Ende.

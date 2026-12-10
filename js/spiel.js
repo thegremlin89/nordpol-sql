@@ -69,13 +69,15 @@
   function zeigeFortschritt() {
     var fertig = aktuell >= ANZAHL;
     $('fortschritt-text').textContent = fertig ? 'Fall gelöst' : 'Rätsel ' + (aktuell + 1) + ' von ' + ANZAHL;
-    $('fortschritt-balken').style.width = Math.round(100 * schluessel.length / ANZAHL) + '%';
+    var h = '';
+    for (var i = 0; i < ANZAHL; i++) h += '<span class="' + (i < schluessel.length ? 'an' : '') + '">★</span>';
+    $('sterne').innerHTML = h;
   }
 
   function zeigeRaetsel() {
     $('raetsel').hidden = false;
     $('epilog').hidden = true;
-    $('raetsel-nr').textContent = 'Rätsel ' + (aktuell + 1);
+    $('raetsel-nr').textContent = 'Rätsel ' + (aktuell + 1) + ' von ' + ANZAHL;
     $('raetsel-titel').textContent = inhalt.titel;
     $('raetsel-geschichte').innerHTML = absaetze(inhalt.geschichte);
     $('raetsel-aufgabe').innerHTML = format(inhalt.aufgabe);
