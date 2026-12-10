@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nordpol-SQL: Das verschwundene Geschenk</title>
+  <meta name="description" content="Ein Lernspiel zu SQL im Browser: Finden Sie mit Abfragen heraus, wer am Nordpol ein Geschenk verschwinden ließ.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-titel">
+      <span class="stern" aria-hidden="true">✦</span>
+      <div>
+        <h1>Nordpol-SQL</h1>
+        <p class="untertitel">Das verschwundene Geschenk</p>
+      </div>
+    </div>
+    <div class="kopf-rechts">
+      <div class="fortschritt" aria-label="Fortschritt">
+        <span id="fortschritt-text">Rätsel 1 von 14</span>
+        <div class="balken"><div id="fortschritt-balken"></div></div>
+      </div>
+      <button type="button" id="neu-beginnen" class="knopf leise" title="Fortschritt löschen und von vorn beginnen">Neu beginnen</button>
+    </div>
+  </header>
+
+  <main class="raster">
+    <section class="geschichte" aria-live="polite">
+      <p id="laden" class="hinweis">Die Datenbank wird geladen …</p>
+      <article id="raetsel" hidden>
+        <p class="raetsel-nr" id="raetsel-nr"></p>
+        <h2 id="raetsel-titel"></h2>
+        <div id="raetsel-geschichte" class="erzaehlung"></div>
+        <div class="aufgabe">
+          <h3>Ihre Aufgabe</h3>
+          <p id="raetsel-aufgabe"></p>
+        </div>
+        <details class="tipp">
+          <summary>Tipp anzeigen</summary>
+          <p id="raetsel-tipp"></p>
+        </details>
+        <div id="geloest" class="geloest" hidden>
+          <p><strong>Richtig!</strong> <span id="geloest-text">Das Ergebnis passt.</span></p>
+          <button type="button" id="weiter" class="knopf">Weiter zum nächsten Rätsel</button>
+        </div>
+      </article>
+      <article id="epilog" hidden>
+        <h2 id="epilog-titel"></h2>
+        <div id="epilog-geschichte" class="erzaehlung"></div>
+      </article>
+    </section>
+
+    <section class="arbeit">
+      <label for="eingabe" class="beschriftung">SQL-Abfrage</label>
+      <textarea id="eingabe" spellcheck="false" autocomplete="off" autocapitalize="off" rows="6" placeholder="SELECT * FROM wunschzettel;"></textarea>
+      <div class="leiste">
+        <button type="button" id="ausfuehren" class="knopf" disabled>Ausführen <span class="taste">Strg + Enter</span></button>
+        <button type="button" id="zuruecksetzen" class="knopf leise" disabled title="Alle Änderungen an den Daten verwerfen">Datenbank zurücksetzen</button>
+      </div>
+      <div id="meldung" class="meldung" hidden></div>
+      <div id="ergebnis" class="ergebnis"></div>
+    </section>
+
+    <aside class="tabellen">
+      <h3>Tabellen</h3>
+      <p class="klein">Ein Klick auf einen Tabellennamen schreibt eine Abfrage ins Eingabefeld.</p>
+      <div id="tabellen-liste"></div>
+    </aside>
+  </main>
+
+  <div id="hacker" class="hacker" hidden role="dialog" aria-modal="true" aria-labelledby="hacker-titel">
+    <div class="hacker-box">
+      <h2 id="hacker-titel">Hacker-Ende: Sie haben die Hintertür gefunden</h2>
+      <p>Die Tabelle <code>hintertuer</code> kommt in keinem Rätsel vor. Sie haben sie gefunden, weil Sie hinter die Kulissen geschaut haben. Glückwunsch, und zugleich eine Lektion in IT-Sicherheit:</p>
+      <ul>
+        <li>Dieses Spiel läuft vollständig in Ihrem Browser. Die ganze Datenbank wurde dafür auf Ihr Gerät geladen. In den Entwicklerwerkzeugen (F12, Reiter „Netzwerk“) können Sie die Datei <code>nordpol.sqlite</code> sogar herunterladen und mit jedem SQLite-Programm öffnen.</li>
+        <li><strong>Alles, was ein Browser bekommt, kann der Nutzer lesen.</strong> Was wirklich geheim bleiben soll, gehört auf den Server, und geprüft wird dort, nicht im Browser.</li>
+        <li>Die Notiz in der Tabelle zeigt zwei weitere klassische Fehler: einen Wartungszugang, den niemand entfernt hat, und ein schwaches Passwort im Klartext.</li>
+        <li>Die Lösungen dieses Spiels finden Sie trotzdem nicht in den Dateien. Die Texte der Rätsel sind verschlüsselt, den Schlüssel erzeugt erst das richtige Ergebnis Ihrer Abfrage.</li>
+      </ul>
+      <button type="button" id="hacker-zu" class="knopf">Zurück zum Fall</button>
+    </div>
+  </div>
+
+  <footer class="fuss">
+    <p>Ein Lernspiel für den Unterricht. Läuft vollständig im Browser mit <a href="https://github.com/sql-js/sql.js">sql.js</a> (SQLite). Es werden keine Eingaben übertragen; nur der Spielstand liegt im Speicher dieses Browsers.</p>
+  </footer>
+
+  <script src="vendor/sql.js/sql-wasm.js"></script>
+  <script src="js/pruefung.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/spiel.js"></script>
+</body>
+</html>
