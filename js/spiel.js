@@ -19,6 +19,7 @@
   var aktuell = 0;       // Index des aktuellen Rätsels
   var inhalt = null;     // entschlüsselter Inhalt des aktuellen Rätsels
   var geloest = false;
+  var funde = [];        // entschlüsselte Funde der gelösten Rätsel (Notizbuch)
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -66,6 +67,37 @@
     ziel.innerHTML = h;
   }
 
+  function tabelleHtml(columns, values) {
+    var h = '<div class="tabelle-rahmen klein-tabelle"><table><thead><tr>';
+    columns.forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    values.forEach(function (zeile) {
+      h += '<tr>';
+      zeile.forEach(function (w) { h += w === null ? '<td class="null">NULL</td>' : '<td>' + esc(w) + '</td>'; });
+      h += '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  function zeigeNotizbuch() {
+    var liste = $('notizen');
+    if (!funde.length) { $('notizbuch').hidden = true; liste.innerHTML = ''; return; }
+    var h = '';
+    for (var i = funde.length - 1; i >= 0; i--) {
+      var f = funde[i];
+      var offen = i === funde.length - 1 ? ' open' : '';
+      h += '<li><details' + offen + '><summary><span class="notiz-nr">Rätsel ' + (i + 1) + '</span> ' + format(f.notiz) + '</summary>' +
+        (f.columns ? tabelleHtml(f.columns, f.values) : '') + '</details></li>';
+    }
+    liste.innerHTML = h;
+    $('notizbuch').hidden = false;
+  }
+
+  async function ladeFund(i) {
+    funde[i] = await P.entschluessle(schluessel[i], L.raetsel[i].fund);
+    funde.length = i + 1;
+  }
+
   function zeigeFortschritt() {
     var fertig = aktuell >= ANZAHL;
     $('fortschritt-text').textContent = fertig ? 'Fall gelöst' : 'Rätsel ' + (aktuell + 1) + ' von ' + ANZAHL;
@@ -81,8 +113,12 @@
     $('raetsel-titel').textContent = inhalt.titel;
     $('raetsel-geschichte').innerHTML = absaetze(inhalt.geschichte);
     $('raetsel-aufgabe').innerHTML = format(inhalt.aufgabe);
+    $('raetsel-pia').innerHTML = format(inhalt.pia || 'Schauen Sie sich die Aufgabe noch einmal genau an.');
     $('raetsel-tipp').innerHTML = format(inhalt.tipp);
-    document.querySelector('.tipp').open = false;
+    $('pia-rat').hidden = true;
+    $('raetsel-tipp').hidden = true;
+    $('pia-genauer').hidden = false;
+    $('pia-fragen').hidden = false;
     $('geloest').hidden = true;
     geloest = false;
     zeigeFortschritt();
@@ -153,6 +189,9 @@
       if (await P.pruefwert(gespeichert[i]) !== L.raetsel[i].pruef) break;
       schluessel.push(gespeichert[i]);
     }
+    funde = [];
+    for (var k = 0; k < schluessel.length; k++) await ladeFund(k);
+    zeigeNotizbuch();
     await spieleAenderungenEin(schluessel.length);
     await oeffne(schluessel.length);
   }
@@ -228,6 +267,10 @@
       schluessel[aktuell] = key;
       schluessel.length = aktuell + 1;
       speichern();
+      await ladeFund(aktuell);
+      zeigeNotizbuch();
+      $('pia-fragen').hidden = true;
+      $('pia-rat').hidden = true;
       geloest = true;
       $('meldung').hidden = true;
       $('geloest-text').textContent = inhalt.typ === 'aenderung'
@@ -307,6 +350,8 @@
     if (!window.confirm('Den Spielstand löschen und den Fall von vorn beginnen?')) return;
     try { localStorage.removeItem(SPEICHER); } catch (e) { /* egal */ }
     schluessel = [];
+    funde = [];
+    zeigeNotizbuch();
     datenbankNeu();
     $('eingabe').value = '';
     zeigeErgebnis(null);
@@ -318,6 +363,14 @@
     if (!t) return;
     $('eingabe').value = 'SELECT * FROM ' + t.getAttribute('data-tabelle') + ';';
     $('eingabe').focus();
+  });
+  $('pia-fragen').addEventListener('click', function () {
+    $('pia-rat').hidden = false;
+    $('pia-fragen').hidden = true;
+  });
+  $('pia-genauer').addEventListener('click', function () {
+    $('raetsel-tipp').hidden = false;
+    $('pia-genauer').hidden = true;
   });
   $('hacker-zu').addEventListener('click', function () { $('hacker').hidden = true; $('eingabe').focus(); });
   document.addEventListener('keydown', function (e) {

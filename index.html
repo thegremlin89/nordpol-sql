@@ -41,10 +41,15 @@
           <h3>Ihre Aufgabe</h3>
           <p id="raetsel-aufgabe"></p>
         </div>
-        <details class="tipp">
-          <summary>Tipp anzeigen</summary>
-          <p id="raetsel-tipp"></p>
-        </details>
+        <div class="pia">
+          <button type="button" id="pia-fragen" class="pia-knopf"><img src="bilder/pia.svg" alt="" width="40" height="40"> <span>Pia um Rat fragen</span></button>
+          <div id="pia-rat" class="pia-blase" hidden>
+            <p class="pia-name">Pia, IT-Wichtelin</p>
+            <p id="raetsel-pia"></p>
+            <button type="button" id="pia-genauer" class="pia-mehr">Genauer, bitte</button>
+            <p id="raetsel-tipp" class="pia-tipp" hidden></p>
+          </div>
+        </div>
         <div id="geloest" class="geloest" hidden>
           <p><strong>Richtig!</strong> <span id="geloest-text">Das Ergebnis passt.</span></p>
           <button type="button" id="weiter" class="knopf">Weiter zum nächsten Rätsel</button>
@@ -56,6 +61,10 @@
         <h2 id="epilog-titel"></h2>
         <div id="epilog-geschichte" class="erzaehlung"></div>
       </article>
+      <section id="notizbuch" class="notizbuch" hidden aria-label="Notizbuch">
+        <h3>Notizbuch: Das wissen wir bisher</h3>
+        <ol id="notizen" reversed></ol>
+      </section>
     </section>
 
     <section class="arbeit">

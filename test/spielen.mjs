@@ -34,14 +34,22 @@ for (let i = 0; i < RAETSEL.length; i++) {
     console.log('ohneWhere:', await page.textContent('#meldung'));
     await page.click('#zuruecksetzen');
   }
+  if (i === 4) {
+    await page.click('#pia-fragen'); await page.click('#pia-genauer');
+    console.log('Pia:', (await page.textContent('#raetsel-pia')).slice(0, 50), '| Tipp sichtbar:', await page.isVisible('#raetsel-tipp'));
+    await page.screenshot({ path: ORDNER + 's-pia.png' });
+  }
   await run(RAETSEL[i].loesung);
   const ok = await page.isVisible('#geloest');
+  const notizen = await page.locator('#notizen > li').count();
+  if (notizen !== i + 1) console.log('NOTIZBUCH FALSCH', i + 1, notizen);
   console.log(i + 1, titel, ok ? 'GELÖST' : 'NICHT: ' + await page.textContent('#meldung'));
   if (!ok) break;
   if (i === 6) await page.screenshot({ path: ORDNER + 's7.png' });
   if (i === 11) { // Neuladen testen
     await page.reload(); await page.waitForSelector('#raetsel:not([hidden])');
     console.log('nach Reload:', await page.textContent('#raetsel-titel'));
+    console.log('Notizen nach Reload:', await page.locator('#notizen > li').count());
     continue;
   }
   if (i === 12) { // Reload nach Update, dann Level 14 muss stimmen

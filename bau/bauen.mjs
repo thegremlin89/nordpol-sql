@@ -57,7 +57,7 @@ for (let i = 0; i < RAETSEL.length; i++) {
 }
 
 function inhalt(r) {
-  return { titel: r.titel, geschichte: r.geschichte, aufgabe: r.aufgabe, tipp: r.tipp,
+  return { titel: r.titel, geschichte: r.geschichte, aufgabe: r.aufgabe, pia: r.pia || null, tipp: r.tipp,
            sortiert: !!r.sortiert, typ: r.typ || 'abfrage', pruefabfrage: r.pruefabfrage || null };
 }
 
@@ -69,6 +69,12 @@ const raetsel = RAETSEL.map((r, i) => {
     spalten: r.typ === 'aenderung' ? null : e.letztes.columns.length,
     inhalt: i === 0 ? inhalt(r) : verschluessle(ergebnisse[i - 1].schluessel, inhalt(r))
   };
+  // Fund für das Notizbuch: erst mit dem Schlüssel dieses Rätsels lesbar, also nach dem Lösen.
+  eintrag.fund = verschluessle(e.schluessel, {
+    notiz: r.fund || '',
+    columns: r.typ === 'aenderung' ? null : e.letztes.columns,
+    values: r.typ === 'aenderung' ? null : e.letztes.values
+  });
   // Nach dem Neuladen muss eine gelöste Änderung wieder eingespielt werden.
   if (r.typ === 'aenderung') eintrag.wiederherstellen = verschluessle(e.schluessel, { sql: r.loesung });
   return eintrag;
