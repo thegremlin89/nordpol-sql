@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
+  <canvas id="schnee" aria-hidden="true"></canvas>
+  <div class="lichterkette" aria-hidden="true"></div>
   <header class="kopf">
     <div class="kopf-titel">
       <span class="stern" aria-hidden="true">✦</span>
@@ -32,7 +34,9 @@
       <article id="raetsel" hidden>
         <p class="raetsel-nr" id="raetsel-nr"></p>
         <h2 id="raetsel-titel"></h2>
+        <div class="raetsel-innen">
         <div id="raetsel-geschichte" class="erzaehlung"></div>
+        <div class="raetsel-auftrag">
         <div class="aufgabe">
           <h3>Ihre Aufgabe</h3>
           <p id="raetsel-aufgabe"></p>
@@ -44,6 +48,8 @@
         <div id="geloest" class="geloest" hidden>
           <p><strong>Richtig!</strong> <span id="geloest-text">Das Ergebnis passt.</span></p>
           <button type="button" id="weiter" class="knopf">Weiter zum nächsten Rätsel</button>
+        </div>
+        </div>
         </div>
       </article>
       <article id="epilog" hidden>
@@ -92,5 +98,6 @@
   <script src="js/pruefung.js"></script>
   <script src="js/level.js"></script>
   <script src="js/spiel.js"></script>
+  <script src="js/schnee.js"></script>
 </body>
 </html>
