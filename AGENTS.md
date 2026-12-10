@@ -24,7 +24,7 @@ Lernspiel zu SQL für eine Fachschulklasse Elektrotechnik (Fach Digitale Transfo
 
 ## So funktioniert die Prüfung
 
-Das Spiel vergleicht das Ergebnis der Abfrage, nicht den SQL-Text. Werte zählen, Spaltennamen und Spaltenreihenfolge nicht; die Zeilenreihenfolge nur bei Rätseln mit `sortiert: true`. Aus dem normalisierten Ergebnis entsteht per SHA-256 ein Schlüssel; mit ihm wird der Text des nächsten Rätsels (AES-GCM) entschlüsselt. Nach dem Lösen wird der „Fund“ des Rätsels (Notiz und erwartete Ergebnistabelle, ebenfalls verschlüsselt mit dem Schlüssel dieses Rätsels) ins Notizbuch übernommen, damit die nächste Frage nachvollziehbar ist. Tipps gibt die Helferfigur Pia (IT-Wichtelin) gestaffelt: erst ein Denkanstoß (`pia`), dann ein konkreter Hinweis (`tipp`). Rätsel 13 (`UPDATE`) prüft mit einer Prüfabfrage nach der Anweisung; nach Neuladen spielt das Spiel die gelöste Änderung wieder ein.
+Das Spiel vergleicht das Ergebnis der Abfrage, nicht den SQL-Text. Werte zählen, Spaltennamen und Spaltenreihenfolge nicht; die Zeilenreihenfolge nur bei Rätseln mit `sortiert: true`. Aus dem normalisierten Ergebnis entsteht per SHA-256 ein Schlüssel; mit ihm wird der Text des nächsten Rätsels (AES-GCM) entschlüsselt. Nach dem Lösen wird der „Fund“ des Rätsels (Notiz und erwartete Ergebnistabelle, ebenfalls verschlüsselt mit dem Schlüssel dieses Rätsels) ins Notizbuch übernommen, damit die nächste Frage nachvollziehbar ist. Die Helferfigur Pia (IT-Wichtelin) nennt über jeder Aufgabe das Ziel (`ziel`) und gibt auf Knopfdruck einen Tipp (`pia` und `tipp` zusammen). Rätsel 13 (`UPDATE`) prüft mit einer Prüfabfrage nach der Anweisung; nach Neuladen spielt das Spiel die gelöste Änderung wieder ein.
 
 ## Festlegungen
 

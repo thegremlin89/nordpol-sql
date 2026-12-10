@@ -57,7 +57,7 @@ for (let i = 0; i < RAETSEL.length; i++) {
 }
 
 function inhalt(r) {
-  return { titel: r.titel, geschichte: r.geschichte, aufgabe: r.aufgabe, pia: r.pia || null, tipp: r.tipp,
+  return { titel: r.titel, geschichte: r.geschichte, aufgabe: r.aufgabe, ziel: r.ziel || null, pia: r.pia || null, tipp: r.tipp,
            sortiert: !!r.sortiert, typ: r.typ || 'abfrage', pruefabfrage: r.pruefabfrage || null };
 }
 

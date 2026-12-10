@@ -35,8 +35,8 @@ for (let i = 0; i < RAETSEL.length; i++) {
     await page.click('#zuruecksetzen');
   }
   if (i === 4) {
-    await page.click('#pia-fragen'); await page.click('#pia-genauer');
-    console.log('Pia:', (await page.textContent('#raetsel-pia')).slice(0, 50), '| Tipp sichtbar:', await page.isVisible('#raetsel-tipp'));
+    await page.click('#pia-fragen');
+    console.log('Pia-Ziel:', (await page.textContent('#raetsel-ziel')).slice(0, 50), '| Tipp sichtbar:', await page.isVisible('#raetsel-tipp'));
     await page.screenshot({ path: ORDNER + 's-pia.png' });
   }
   await run(RAETSEL[i].loesung);
@@ -45,7 +45,7 @@ for (let i = 0; i < RAETSEL.length; i++) {
   if (notizen !== i + 1) console.log('NOTIZBUCH FALSCH', i + 1, notizen);
   console.log(i + 1, titel, ok ? 'GELÖST' : 'NICHT: ' + await page.textContent('#meldung'));
   if (!ok) break;
-  if (i === 6) await page.screenshot({ path: ORDNER + 's7.png' });
+  if (i === 6) { await page.click('#notizbuch > summary'); } if (i === 6) await page.screenshot({ path: ORDNER + 's7.png' });
   if (i === 11) { // Neuladen testen
     await page.reload(); await page.waitForSelector('#raetsel:not([hidden])');
     console.log('nach Reload:', await page.textContent('#raetsel-titel'));

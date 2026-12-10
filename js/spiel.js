@@ -90,6 +90,7 @@
         (f.columns ? tabelleHtml(f.columns, f.values) : '') + '</details></li>';
     }
     liste.innerHTML = h;
+    $('notiz-zahl').textContent = '(' + funde.length + (funde.length === 1 ? ' Fund)' : ' Funde)');
     $('notizbuch').hidden = false;
   }
 
@@ -113,12 +114,12 @@
     $('raetsel-titel').textContent = inhalt.titel;
     $('raetsel-geschichte').innerHTML = absaetze(inhalt.geschichte);
     $('raetsel-aufgabe').innerHTML = format(inhalt.aufgabe);
-    $('raetsel-pia').innerHTML = format(inhalt.pia || 'Schauen Sie sich die Aufgabe noch einmal genau an.');
+    $('raetsel-ziel').innerHTML = format(inhalt.ziel ? '„' + inhalt.ziel + '“' : '');
+    $('raetsel-pia').innerHTML = format(inhalt.pia || '');
     $('raetsel-tipp').innerHTML = format(inhalt.tipp);
     $('pia-rat').hidden = true;
-    $('raetsel-tipp').hidden = true;
-    $('pia-genauer').hidden = false;
     $('pia-fragen').hidden = false;
+    $('weiter').hidden = true;
     $('geloest').hidden = true;
     geloest = false;
     zeigeFortschritt();
@@ -127,6 +128,8 @@
   function zeigeEpilog(ep) {
     $('raetsel').hidden = true;
     $('epilog').hidden = false;
+    $('weiter').hidden = true;
+    $('geloest').hidden = true;
     $('epilog-titel').textContent = ep.titel;
     $('epilog-geschichte').innerHTML = absaetze(ep.geschichte);
     zeigeFortschritt();
@@ -269,15 +272,14 @@
       speichern();
       await ladeFund(aktuell);
       zeigeNotizbuch();
-      $('pia-fragen').hidden = true;
-      $('pia-rat').hidden = true;
+      $('weiter').hidden = false;
       geloest = true;
       $('meldung').hidden = true;
       $('geloest-text').textContent = inhalt.typ === 'aenderung'
         ? 'Die Datenbank ist jetzt auf dem richtigen Stand.'
         : 'Das Ergebnis passt zur Aufgabe.';
       $('geloest').hidden = false;
-      $('weiter').textContent = aktuell + 1 >= ANZAHL ? 'Zum Ende der Geschichte' : 'Weiter zum nächsten Rätsel';
+      $('weiter').textContent = aktuell + 1 >= ANZAHL ? 'Zum Ende der Geschichte ›' : 'Weiter zum nächsten Rätsel ›';
       $('weiter').focus();
       zeigeFortschritt();
       return;
@@ -367,10 +369,6 @@
   $('pia-fragen').addEventListener('click', function () {
     $('pia-rat').hidden = false;
     $('pia-fragen').hidden = true;
-  });
-  $('pia-genauer').addEventListener('click', function () {
-    $('raetsel-tipp').hidden = false;
-    $('pia-genauer').hidden = true;
   });
   $('hacker-zu').addEventListener('click', function () { $('hacker').hidden = true; $('eingabe').focus(); });
   document.addEventListener('keydown', function (e) {

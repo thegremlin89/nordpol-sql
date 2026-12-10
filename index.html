@@ -37,22 +37,23 @@
         <div class="raetsel-innen">
         <div id="raetsel-geschichte" class="erzaehlung"></div>
         <div class="raetsel-auftrag">
+        <div class="pia-ziel">
+          <img src="bilder/pia.svg" alt="" width="48" height="48">
+          <div class="pia-blase">
+            <p class="pia-name">Pia, IT-Wichtelin</p>
+            <p id="raetsel-ziel"></p>
+          </div>
+        </div>
         <div class="aufgabe">
           <h3>Ihre Aufgabe</h3>
           <p id="raetsel-aufgabe"></p>
         </div>
         <div class="pia">
-          <button type="button" id="pia-fragen" class="pia-knopf"><img src="bilder/pia.svg" alt="" width="40" height="40"> <span>Pia um Rat fragen</span></button>
-          <div id="pia-rat" class="pia-blase" hidden>
-            <p class="pia-name">Pia, IT-Wichtelin</p>
+          <button type="button" id="pia-fragen" class="pia-knopf">Pia nach einem Tipp fragen</button>
+          <div id="pia-rat" class="pia-tipp-kasten" hidden>
             <p id="raetsel-pia"></p>
-            <button type="button" id="pia-genauer" class="pia-mehr">Genauer, bitte</button>
-            <p id="raetsel-tipp" class="pia-tipp" hidden></p>
+            <p id="raetsel-tipp"></p>
           </div>
-        </div>
-        <div id="geloest" class="geloest" hidden>
-          <p><strong>Richtig!</strong> <span id="geloest-text">Das Ergebnis passt.</span></p>
-          <button type="button" id="weiter" class="knopf">Weiter zum nächsten Rätsel</button>
         </div>
         </div>
         </div>
@@ -61,10 +62,10 @@
         <h2 id="epilog-titel"></h2>
         <div id="epilog-geschichte" class="erzaehlung"></div>
       </article>
-      <section id="notizbuch" class="notizbuch" hidden aria-label="Notizbuch">
-        <h3>Notizbuch: Das wissen wir bisher</h3>
+      <details id="notizbuch" class="notizbuch" hidden>
+        <summary><h3>Notizbuch: Das wissen wir bisher</h3> <span id="notiz-zahl" class="notiz-zahl"></span></summary>
         <ol id="notizen" reversed></ol>
-      </section>
+      </details>
     </section>
 
     <section class="arbeit">
@@ -73,6 +74,10 @@
       <div class="leiste">
         <button type="button" id="ausfuehren" class="knopf" disabled>Ausführen <span class="taste">Strg + Enter</span></button>
         <button type="button" id="zuruecksetzen" class="knopf leise" disabled title="Alle Änderungen an den Daten verwerfen">Datenbank zurücksetzen</button>
+        <button type="button" id="weiter" class="knopf gold" hidden>Weiter zum nächsten Rätsel ›</button>
+      </div>
+      <div id="geloest" class="geloest" hidden>
+        <p><strong>Richtig!</strong> <span id="geloest-text">Das Ergebnis passt.</span></p>
       </div>
       <div id="meldung" class="meldung" hidden></div>
       <div id="ergebnis" class="ergebnis"></div>
@@ -100,7 +105,7 @@
   </div>
 
   <footer class="fuss">
-    <p>Ein Lernspiel für den Unterricht. Läuft vollständig im Browser mit <a href="https://github.com/sql-js/sql.js">sql.js</a> (SQLite). Es werden keine Eingaben übertragen; nur der Spielstand liegt im Speicher dieses Browsers.</p>
+    <p>Ein Lernspiel für den Unterricht von Simon Dümig. Läuft vollständig im Browser mit <a href="https://github.com/sql-js/sql.js">sql.js</a> (SQLite). Es werden keine Eingaben übertragen; nur der Spielstand liegt im Speicher dieses Browsers.</p>
   </footer>
 
   <script src="vendor/sql.js/sql-wasm.js"></script>
